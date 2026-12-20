@@ -1,33 +1,33 @@
-# Studi Kasus Clustering Dataset Wine
+# Studi Kasus Clustering Menggunakan K-Means dan Self-Organizing Map (SOM) pada Wine Dataset
 
-## Deskripsi Proyek
+## Deskripsi Tugas
 
-Proyek ini merupakan implementasi dan perbandingan algoritma clustering menggunakan **Wine Dataset** yang tersedia pada `Scikit-learn`.
+Tugas ini merupakan implementasi dan perbandingan algoritma *clustering* menggunakan **Wine Dataset** yang tersedia pada library Scikit-learn.
 
-Penelitian ini bertujuan untuk menganalisis dan membandingkan kinerja tiga pendekatan clustering, yaitu **K-Means, Self-Organizing Map (SOM-A), dan Self-Organizing Map (SOM-B)**.
+Algoritma yang diterapkan terdiri atas tiga konfigurasi, yaitu **K-Means, Self-Organizing Map (SOM-A), dan Self-Organizing Map (SOM-B)**. Ketiganya digunakan untuk mengelompokkan data berdasarkan karakteristik fitur tanpa menggunakan label kelas asli dalam proses pembentukan cluster.
 
-Evaluasi dilakukan untuk mengetahui kualitas pengelompokan data, kesesuaian hasil clustering terhadap kelas asli, stabilitas algoritma, waktu komputasi, serta pengaruh perubahan hyperparameter terhadap performa SOM-B.
+Evaluasi dilakukan untuk membandingkan kualitas hasil clustering, kesesuaian terhadap kelas asli, stabilitas hasil, waktu komputasi, serta pengaruh perubahan ukuran grid terhadap performa SOM-B.
 
-Seluruh proses eksperimen dilakukan menggunakan Python dan Jupyter Notebook.
+Seluruh proses pengerjaan menggunakan Python dan Jupyter Notebook.
 
-## Tujuan
+## Tujuan Pengerjaan
 
 1. Melakukan eksplorasi dan preprocessing pada Wine Dataset.
-2. Menentukan jumlah cluster optimal menggunakan Elbow Method dan Silhouette Score.
+2. Menentukan jumlah cluster menggunakan metode Elbow dan Silhouette Score.
 3. Mengimplementasikan algoritma K-Means, SOM-A, dan SOM-B.
-4. Membandingkan kualitas hasil clustering menggunakan metrik evaluasi internal dan eksternal.
+4. Membandingkan kualitas clustering menggunakan metrik evaluasi internal dan eksternal.
 5. Menguji stabilitas hasil clustering terhadap perubahan random seed.
-6. Menganalisis perbandingan waktu komputasi setiap algoritma.
-7. Memvisualisasikan hasil clustering dan topologi SOM.
-8. Melakukan eksperimen hyperparameter untuk mengetahui pengaruh perubahan ukuran grid terhadap performa SOM-B.
+6. Membandingkan waktu komputasi setiap algoritma.
+7. Memvisualisasikan hasil clustering dan struktur topologi SOM.
+8. Menganalisis pengaruh perubahan ukuran grid terhadap performa SOM-B.
 
 ## Dataset
 
-Dataset yang digunakan adalah **Wine Dataset** dari modul `sklearn.datasets`.
+Dataset yang digunakan adalah **Wine Dataset** dari modul `sklearn.datasets.load_wine`.
 
 | Informasi | Keterangan |
 |---|---|
-| Nama Dataset | Wine |
+| Nama dataset | Wine |
 | Sumber | Scikit-learn |
 | Jumlah sampel | 178 |
 | Jumlah fitur | 13 fitur numerik |
@@ -35,7 +35,7 @@ Dataset yang digunakan adalah **Wine Dataset** dari modul `sklearn.datasets`.
 | Jenis data | Numerik |
 | Jenis pembelajaran | Unsupervised Learning |
 
-**Catatan:** Label kelas asli hanya digunakan untuk evaluasi eksternal dan analisis hasil clustering. Label tersebut tidak digunakan sebagai masukan dalam proses pelatihan algoritma clustering.
+**Catatan:** Label kelas asli tidak digunakan sebagai masukan dalam proses pelatihan clustering. Label tersebut hanya digunakan untuk evaluasi eksternal dan analisis hasil.
 
 ## Teknologi dan Library
 
@@ -43,44 +43,44 @@ Dataset yang digunakan adalah **Wine Dataset** dari modul `sklearn.datasets`.
 |---|---|
 | NumPy | Operasi numerik dan pengolahan array. |
 | Pandas | Pengolahan dan analisis data berbentuk tabel. |
-| Matplotlib | Pembuatan visualisasi dan grafik. |
+| Matplotlib | Pembuatan grafik dan visualisasi. |
 | Seaborn | Visualisasi statistik. |
-| Scikit-learn | Dataset Wine, preprocessing, K-Means, PCA, dan evaluasi clustering. |
+| Scikit-learn | Dataset Wine, preprocessing, K-Means, PCA, dan metrik evaluasi. |
 | SciPy | Optimasi dan Hungarian Algorithm untuk penyelarasan label cluster. |
 | MiniSom | Implementasi Self-Organizing Map. |
-| Joblib | Penyimpanan dan pemuatan model clustering. |
-| Jupyter | Menjalankan eksperimen dalam notebook interaktif. |
+| Joblib | Penyimpanan dan pemuatan model. |
+| Jupyter Notebook | Menjalankan eksperimen secara interaktif. |
 
-## Metodologi Penelitian
+## Tahapan Pengerjaan Tugas
 
-### 1. Eksplorasi Data (Exploratory Data Analysis)
+### 1. Eksplorasi Data
 
-Eksplorasi data dilakukan untuk memahami karakteristik dataset sebelum proses clustering.
-
-Tahapan yang dilakukan meliputi:
+Eksplorasi dilakukan untuk memahami karakteristik Wine Dataset sebelum proses clustering, meliputi:
 
 - Memeriksa struktur dan dimensi dataset.
 - Menampilkan statistik deskriptif.
 - Memeriksa nilai hilang (*missing values*).
 - Memeriksa data duplikat.
-- Menganalisis rentang skala setiap fitur.
+- Menganalisis rentang nilai setiap fitur.
+
+Hasil pemeriksaan menunjukkan bahwa dataset tidak memiliki nilai hilang maupun data duplikat.
 
 ### 2. Preprocessing Data
 
 Seluruh fitur numerik distandardisasi menggunakan metode **Z-Score Standardization** melalui `StandardScaler`.
 
-Standardisasi dilakukan agar setiap fitur memiliki skala yang sebanding sehingga fitur dengan rentang nilai besar tidak mendominasi proses pengukuran jarak.
+Standardisasi dilakukan agar setiap fitur memiliki skala yang sebanding sehingga fitur dengan rentang nilai besar tidak mendominasi perhitungan jarak.
 
-### 3. Penentuan Jumlah Cluster Optimal
+### 3. Penentuan Jumlah Cluster
 
-Penentuan jumlah cluster dilakukan menggunakan algoritma K-Means dengan menguji nilai k dari 2 sampai 10.
+Penentuan jumlah cluster dilakukan dengan menguji nilai \(k\) dari 2 hingga 10 menggunakan:
 
-Metode evaluasi yang digunakan:
+- **Elbow Method (SSE/Inertia):** mengamati perubahan nilai SSE untuk menentukan titik siku.
+- **Silhouette Score:** mengukur kekompakan cluster dan pemisahan antarcluster.
 
-- **Elbow Method (SSE/Inertia):** mengamati perubahan nilai SSE untuk mengidentifikasi titik siku.
-- **Silhouette Score:** mengukur kekompakan cluster dan pemisahan antar-cluster.
+Hasil eksperimen menunjukkan bahwa Silhouette Score tertinggi diperoleh pada \(k=3\), yaitu 0,284859. Pendekatan jarak geometris pada metode Elbow menunjukkan \(k=4\), sedangkan pendekatan turunan kedua menunjukkan \(k=3\).
 
-Berdasarkan hasil eksperimen, jumlah cluster yang digunakan dalam penelitian ini adalah **k = 3**.
+Berdasarkan pertimbangan tersebut, jumlah cluster yang digunakan dalam konfigurasi utama adalah **3 cluster**.
 
 ### 4. Implementasi Algoritma Clustering
 
@@ -88,19 +88,15 @@ Berdasarkan hasil eksperimen, jumlah cluster yang digunakan dalam penelitian ini
 
 K-Means digunakan sebagai algoritma pembanding untuk mengelompokkan data berdasarkan kedekatan terhadap centroid.
 
-Konfigurasi:
-
 | Parameter | Nilai |
 |---|---:|
 | Jumlah cluster | 3 |
-| n_init | 10 |
-| random_state | 42 |
+| `n_init` | 10 |
+| `random_state` | 42 |
 
 #### B. SOM-A
 
-SOM-A menggunakan jaringan Self-Organizing Map dengan grid satu dimensi berukuran 1 × 3. Setiap neuron merepresentasikan satu cluster, dan label sampel ditentukan berdasarkan neuron pemenang atau Best Matching Unit (BMU).
-
-Konfigurasi:
+SOM-A menggunakan jaringan Self-Organizing Map dengan grid satu dimensi berukuran 1 × 3. Setiap neuron merepresentasikan satu cluster. Label sampel ditentukan berdasarkan neuron pemenang atau *Best Matching Unit* (BMU).
 
 | Parameter | Nilai |
 |---|---:|
@@ -113,11 +109,7 @@ Konfigurasi:
 
 #### C. SOM-B
 
-SOM-B menggunakan grid dua dimensi berukuran 10 × 10 untuk memetakan karakteristik data ke dalam topologi neuron.
-
-Bobot neuron SOM kemudian dikelompokkan menggunakan K-Means dengan jumlah cluster sebanyak tiga. Label cluster setiap sampel ditentukan berdasarkan BMU masing-masing.
-
-Konfigurasi:
+SOM-B menggunakan grid dua dimensi berukuran 10 × 10 yang terdiri atas 100 neuron. Setelah proses pelatihan SOM, bobot neuron dikelompokkan menggunakan K-Means menjadi tiga cluster. Label sampel ditentukan berdasarkan cluster dari neuron BMU masing-masing.
 
 | Parameter | Nilai |
 |---|---:|
@@ -129,6 +121,8 @@ Konfigurasi:
 | Inisialisasi bobot | PCA |
 | Algoritma clustering bobot | K-Means |
 | Jumlah cluster | 3 |
+| `n_init` K-Means | 10 |
+| `random_state` K-Means | 42 |
 
 ## Evaluasi Hasil Clustering
 
@@ -138,40 +132,51 @@ Evaluasi internal digunakan untuk mengukur kualitas cluster tanpa menggunakan la
 
 Metrik yang digunakan:
 
-- **Silhouette Score:** mengukur kekompakan sampel dalam cluster dan jarak pemisahan dari cluster lain. Nilai lebih tinggi menunjukkan hasil yang lebih baik.
-- **Davies-Bouldin Index (DBI):** mengukur kemiripan antar-cluster. Nilai lebih rendah menunjukkan hasil yang lebih baik.
-- **Calinski-Harabasz Index (CHI):** mengukur rasio dispersi antar-cluster terhadap dispersi dalam cluster. Nilai lebih tinggi menunjukkan hasil yang lebih baik.
+- **SSE (Sum of Squared Errors):** mengukur jumlah kuadrat jarak sampel terhadap centroid cluster.
+- **Silhouette Score:** mengukur kekompakan sampel dalam cluster dan pemisahan antarcluster. Nilai lebih tinggi menunjukkan hasil lebih baik.
+- **Davies-Bouldin Index (DBI):** mengukur kemiripan antarcluster. Nilai lebih rendah menunjukkan hasil lebih baik.
+- **Calinski-Harabasz Index (CHI):** mengukur rasio dispersi antarcluster terhadap dispersi dalam cluster. Nilai lebih tinggi menunjukkan hasil lebih baik.
 
 ### 2. Evaluasi Eksternal
 
-Evaluasi eksternal dilakukan dengan membandingkan hasil clustering terhadap label kelas asli dataset Wine.
+Evaluasi eksternal dilakukan dengan membandingkan hasil clustering terhadap label kelas asli Wine Dataset.
 
 Metrik yang digunakan:
 
-- **Adjusted Rand Index (ARI):** mengukur kesesuaian pengelompokan dengan memperhitungkan kemungkinan kesesuaian secara acak.
-- **Normalized Mutual Information (NMI):** mengukur tingkat kesesuaian informasi antara hasil cluster dan kelas asli.
+- **Adjusted Rand Index (ARI):** mengukur kesesuaian hasil clustering dengan label kelas asli.
+- **Normalized Mutual Information (NMI):** mengukur kesamaan informasi antara hasil clustering dan label asli.
 - **Purity:** mengukur proporsi anggota mayoritas dari setiap cluster terhadap keseluruhan sampel.
 
-### 3. Pengujian Stabilitas Clustering
+### 3. Evaluasi Topologi SOM
 
-Pengujian stabilitas dilakukan menggunakan 10 random seed untuk mengetahui konsistensi hasil pengelompokan ketika inisialisasi algoritma berubah.
+Evaluasi topologi digunakan untuk mengetahui kemampuan SOM dalam merepresentasikan struktur data.
 
-Pengujian dilakukan dengan membandingkan:
+- **Quantization Error (QE):** mengukur rata-rata jarak data terhadap neuron pemenang (BMU). Nilai lebih rendah menunjukkan representasi data yang lebih dekat.
+- **Topographic Error (TE):** mengukur proporsi data yang dua neuron terbaiknya tidak saling bertetangga. Nilai lebih rendah menunjukkan pelestarian topologi yang lebih baik.
+
+### 4. Pengujian Stabilitas
+
+Pengujian stabilitas dilakukan menggunakan 10 random seed untuk mengetahui konsistensi hasil clustering ketika inisialisasi algoritma berubah.
+
+Stabilitas dianalisis melalui:
 
 - ARI antarhasil clustering dari pasangan percobaan.
 - ARI hasil clustering terhadap label kelas asli.
+- Nilai rata-rata, standar deviasi, nilai minimum, dan nilai maksimum.
 
-Hasil pengujian dirangkum menggunakan nilai rata-rata dan standar deviasi.
+### 5. Perbandingan Waktu Komputasi
 
-### 4. Perbandingan Waktu Komputasi
+Waktu komputasi diukur untuk mengetahui durasi proses clustering masing-masing algoritma berdasarkan pengujian utama.
 
-Waktu komputasi diukur untuk mengetahui durasi proses clustering masing-masing algoritma.
+### 6. Visualisasi PCA
 
-Perbandingan dilakukan terhadap waktu eksekusi K-Means, SOM-A, dan SOM-B berdasarkan pengukuran pada eksperimen.
+PCA (*Principal Component Analysis*) digunakan untuk mereduksi data menjadi dua komponen utama agar hasil clustering dapat divisualisasikan dalam bentuk dua dimensi.
+
+Pada eksperimen ini, PC1 menjelaskan 36,20% varians dan PC2 menjelaskan 19,21% varians, sehingga total varians yang direpresentasikan sebesar 55,41%.
 
 ## Eksperimen Hyperparameter SOM-B
 
-Eksperimen hyperparameter dilakukan dengan mengubah ukuran grid SOM-B untuk menganalisis pengaruh jumlah neuron terhadap kualitas hasil clustering.
+Eksperimen dilakukan dengan mengubah ukuran grid SOM-B untuk mengetahui pengaruh jumlah neuron terhadap kualitas pemetaan dan hasil clustering.
 
 Tiga konfigurasi yang diuji:
 
@@ -188,24 +193,70 @@ Parameter lainnya dipertahankan:
 | Sigma | 1.5 |
 | Learning rate | 0.5 |
 | Iterasi | 5.000 |
-| Jumlah cluster | 3 |
+| Jumlah cluster akhir | 3 |
 | Inisialisasi | PCA |
 | Jumlah random seed | 5 |
 
-Pengaruh perubahan ukuran grid dianalisis menggunakan metrik:
+Metrik yang digunakan untuk membandingkan setiap konfigurasi meliputi SSE, Silhouette Score, DBI, CHI, ARI, NMI, Purity, QE, TE, dan waktu komputasi.
 
-- SSE.
-- Silhouette Score.
-- Davies-Bouldin Index.
-- Calinski-Harabasz Index.
-- Adjusted Rand Index.
-- Normalized Mutual Information.
-- Purity.
-- Quantization Error.
-- Topographic Error.
-- Waktu komputasi.
+### Ringkasan Hasil Eksperimen Grid SOM-B
 
-Hasil eksperimen digunakan untuk membandingkan pengaruh ukuran grid terhadap kualitas pemetaan dan pengelompokan data.
+Nilai berikut merupakan rata-rata hasil dari lima random seed.
+
+| Ukuran Grid | QE | TE | ARI | Silhouette | Waktu (detik) |
+|---|---:|---:|---:|---:|---:|
+| 5 × 5 | 1,8943 | 0,0876 | 0,7384 | 0,2698 | 0,1775 |
+| 10 × 10 | 1,2092 | 0,0899 | 0,8221 | 0,2790 | 0,2194 |
+| 15 × 15 | 0,7007 | 0,0225 | 0,8778 | 0,2834 | 0,2954 |
+
+Berdasarkan hasil tersebut, grid 15 × 15 memberikan hasil terbaik pada QE, TE, ARI, dan Silhouette Score. Namun, konfigurasi tersebut membutuhkan waktu komputasi paling lama dibandingkan dua ukuran grid lainnya.
+
+## Ringkasan Hasil Eksperimen Utama
+
+### 1. Evaluasi Internal
+
+| Metrik | K-Means | SOM-A | SOM-B |
+|---|---:|---:|---:|
+| SSE | 1277,9285 | 1317,6719 | 1298,0887 |
+| Silhouette Score | 0,2849 | 0,2620 | 0,2791 |
+| Davies-Bouldin Index | 1,3892 | 1,4221 | 1,4266 |
+| Calinski-Harabasz Index | 70,9400 | 66,1612 | 68,4793 |
+| Quantization Error | 2,5327 | 2,6974 | 1,1914 |
+| Topographic Error | — | 0,0281 | 0,0562 |
+
+K-Means memperoleh hasil terbaik pada metrik internal berupa SSE, Silhouette Score, DBI, dan CHI. SOM-B memperoleh Quantization Error terendah, sedangkan SOM-A memperoleh Topographic Error terendah.
+
+### 2. Evaluasi Eksternal
+
+| Algoritma | ARI | NMI | Purity |
+|---|---:|---:|---:|
+| K-Means | 0,8975 | 0,8759 | 0,9663 |
+| SOM-A | 0,6764 | 0,7483 | 0,8820 |
+| SOM-B | 0,8819 | 0,8615 | 0,9607 |
+
+K-Means memperoleh nilai evaluasi eksternal tertinggi pada ketiga metrik. SOM-B menghasilkan nilai yang mendekati K-Means, sedangkan SOM-A memperoleh nilai lebih rendah.
+
+### 3. Waktu Komputasi
+
+| Algoritma | Waktu Komputasi (detik) |
+|---|---:|
+| K-Means | 0,021203 |
+| SOM-A | 0,116209 |
+| SOM-B | 0,131761 |
+
+K-Means memiliki waktu komputasi paling singkat pada pengujian utama.
+
+### 4. Stabilitas terhadap Label Asli
+
+| Algoritma | Rata-rata ARI | Standar Deviasi | Minimum | Maksimum |
+|---|---:|---:|---:|---:|
+| K-Means | 0,8992 | 0,0055 | 0,8975 | 0,9149 |
+| SOM-A | 0,8222 | 0,0330 | 0,7723 | 0,8791 |
+| SOM-B | 0,8208 | 0,0485 | 0,7605 | 0,9149 |
+
+K-Means memiliki rata-rata ARI tertinggi dan standar deviasi terendah terhadap label asli.
+
+Selain itu, berdasarkan perbandingan ARI antar-run, K-Means memperoleh rata-rata 0,9964, SOM-B 0,8708, dan SOM-A 0,8245. Hasil tersebut menunjukkan bahwa K-Means memiliki konsistensi hasil paling tinggi antarpercobaan.
 
 ## Visualisasi
 
@@ -219,53 +270,45 @@ Visualisasi yang digunakan untuk mendukung analisis hasil eksperimen meliputi:
 6. Component Planes SOM-B untuk mengamati distribusi bobot setiap fitur.
 7. Grafik pengujian stabilitas clustering.
 8. Grafik perbandingan waktu komputasi.
-9. Grafik eksperimen hyperparameter SOM-B.
+9. Grafik eksperimen ukuran grid SOM-B.
 
 ## Struktur Folder Proyek
 
+Struktur folder berikut disesuaikan dengan isi ZIP pengumpulan:
+
 ```text
-TUGAS_AKHIR_PEMBELAJARAN_MESIN/
-│
-├── .venv/
-│
-├── clustering_wine_final.ipynb
-│
-├── requirements.txt
-│
+K-Means-dan-SOM-Clustering-Wine-Dataset/
+├── clustering_wine_fix.ipynb
 ├── README.md
-│
+├── requirements.txt
+├── laporan/
+│   └── LAPORAN TUGAS STUDI KASUS CLUSTERING.pdf
 └── hasil/
-    │
     ├── grafik/
-    │   ├── elbow_silhouette.png
+    │   ├── penentuan_jumlah_cluster.png
+    │   ├── stabilitas_ari.png
+    │   ├── stabilitas_ari_antar_run.png
+    │   ├── perbandingan_waktu_komputasi.png
     │   ├── pca_2d_perbandingan.png
     │   ├── confusion_matrix_perbandingan.png
     │   ├── u_matrix_som_b.png
-    │   ├── component_planes_som_b.png
-    │   ├── stabilitas_ari.png
-    │   ├── stabilitas_ari_antar_run.png
-    │   ├── perbandingan_waktu.png
-    │   └── ...
-    │
+    │   └── component_planes_som_b.png
     ├── tabel/
+    │   ├── eksperimen_ukuran_grid_som_b.csv
+    │   ├── eksperimen_grid_som_b_per_seed.csv
+    │   ├── ringkasan_eksperimen_grid_som_b.csv
     │   ├── evaluasi_eksternal.csv
     │   ├── pengujian_stabilitas.csv
     │   ├── stabilitas_terhadap_label_asli.csv
     │   ├── nilai_ari_antar_run.csv
     │   ├── ari_per_seed.csv
-    │   └── ...
-    │
-    ├── model/
-    │   ├── kmeans_model.pkl
-    │   ├── som_a_model.pkl
-    │   ├── som_b_model.pkl
-    │   └── som_b_kmeans_model.pkl
-    │
-    └── laporan/
-        └── ...
+    │   └── perbandingan_waktu_komputasi.csv
+    └── model/
+        ├── kmeans_model.pkl
+        ├── som_a_model.pkl
+        ├── som_b_model.pkl
+        └── som_b_kmeans_model.pkl
 ```
-
-*Catatan: Nama berkas grafik dan tabel di atas merupakan gambaran struktur hasil. Berkas yang dicantumkan perlu disesuaikan dengan nama berkas yang benar-benar dihasilkan oleh notebook.*
 
 ## Instalasi dan Penggunaan
 
@@ -308,41 +351,38 @@ jupyter notebook
 Buka berkas:
 
 ```text
-clustering_wine_final.ipynb
+clustering_wine_fix.ipynb
 ```
 
 Jalankan setiap cell secara berurutan dari awal hingga akhir.
 
-## Hasil Penelitian
+### Metrik Evaluasi
 
-Berdasarkan hasil pengujian utama yang telah diperoleh, ringkasan metrik evaluasi internal adalah sebagai berikut:
+Setiap konfigurasi dinilai menggunakan metrik internal, eksternal, stabilitas, kualitas peta topologi, dan efisiensi komputasi. Tidak ada satu metrik yang cukup untuk menilai kualitas clustering secara keseluruhan. Oleh karena itu, kesimpulan didasarkan pada beberapa metrik sekaligus.
 
-| Metrik | K-Means | SOM-A | SOM-B |
-|---|---:|---:|---:|
-| SSE | 1277.928489 | 1317.671863 | 1298.088675 |
-| Silhouette Score | 0.284859 | 0.261967 | 0.279099 |
-| Davies-Bouldin Index | 1.389188 | 1.422069 | 1.426598 |
-| Calinski-Harabasz Index | 70.940008 | 66.161170 | 68.479329 |
-| Quantization Error | 2.532749 | 2.697354 | 1.191419 |
-| Topographic Error | — | 0.028090 | 0.056180 |
+| Kelompok Metrik | Nama Metrik | Interpretasi Nilai Baik | Membutuhkan Label Asli? |
+|---|---|---|---|
+| Internal | Silhouette Coefficient | Semakin besar (maksimum 1) | Tidak |
+| Internal | Davies-Bouldin Index (DBI) | Semakin kecil | Tidak |
+| Internal | Calinski-Harabasz Index (CHI) | Semakin besar | Tidak |
+| Internal | Sum of Squared Errors (SSE) | Semakin kecil | Tidak |
+| Eksternal | Adjusted Rand Index (ARI) | Semakin besar (maksimum 1) | Ya |
+| Eksternal | Normalized Mutual Information (NMI) | Semakin besar (maksimum 1) | Ya |
+| Eksternal | Purity | Semakin besar (maksimum 1) | Ya |
+| Stabilitas | ARI antar-run dengan seed berbeda (rata-rata ± standar deviasi) | Rata-rata mendekati 1 dan standar deviasi kecil | Tidak |
+| Kualitas Peta SOM | Quantization Error (QE) | Semakin kecil | Tidak |
+| Kualitas Peta SOM | Topographic Error (TE) | Semakin kecil | Tidak |
+| Efisiensi | Waktu komputasi (detik) | Semakin kecil | Tidak |
 
-Berdasarkan metrik internal tersebut, K-Means menghasilkan Silhouette Score dan Calinski-Harabasz Index tertinggi serta Davies-Bouldin Index terendah di antara ketiga metode.
+Metrik internal digunakan untuk mengevaluasi kualitas struktur cluster tanpa memerlukan label asli. Metrik eksternal membandingkan hasil clustering dengan label kelas pada dataset. Metrik stabilitas mengukur konsistensi hasil clustering pada percobaan dengan seed berbeda. Sementara itu, Quantization Error dan Topographic Error digunakan untuk mengevaluasi kualitas representasi serta struktur topologi peta SOM. Waktu komputasi digunakan untuk membandingkan efisiensi setiap konfigurasi.
 
-SOM-B memiliki Quantization Error paling rendah, yang menunjukkan bahwa sampel cenderung lebih dekat dengan neuron representatifnya berdasarkan pengukuran QE yang digunakan.
+## Kesimpulan Hasil Pengerjaan
 
-Waktu komputasi pada pengujian utama:
+Berdasarkan hasil eksperimen pada Wine Dataset, jumlah cluster yang digunakan adalah \(k=3\). K-Means menghasilkan kinerja terbaik pada evaluasi internal dan eksternal serta memiliki stabilitas paling tinggi. SOM-B menghasilkan performa yang mendekati K-Means dan memberikan informasi tambahan mengenai struktur topologi data melalui U-Matrix dan Component Planes.
 
-| Algoritma | Waktu Komputasi |
-|---|---:|
-| K-Means | 0.022396 detik |
-| SOM-B | 0.155424 detik |
-| SOM-A | 0.194478 detik |
+Pada eksperimen ukuran grid SOM-B, konfigurasi 15 × 15 memberikan hasil kualitas clustering dan representasi topologi terbaik di antara tiga ukuran grid yang diuji, tetapi membutuhkan waktu komputasi lebih lama.
 
-K-Means memiliki waktu komputasi paling singkat pada pengujian tersebut.
-
-Hasil evaluasi eksternal, stabilitas, dan eksperimen hyperparameter dianalisis lebih lanjut menggunakan tabel serta visualisasi yang dihasilkan dari notebook.
-
-## Mata Kuliah
+## Informasi Mata Kuliah
 
 | Informasi | Keterangan |
 |---|---|
@@ -350,8 +390,19 @@ Hasil evaluasi eksternal, stabilitas, dan eksperimen hyperparameter dianalisis l
 | Semester | Ganjil 2026/2027 |
 | Kelas | IK24A |
 | Studi Kasus | Clustering Dataset Wine |
-| Metode | K-Means, SOM-A, dan SOM-B |
+| Algoritma | K-Means, SOM-A, dan SOM-B |
+| Bahasa Pemrograman | Python |
+| Media Eksperimen | Jupyter Notebook |
+
+## Anggota Kelompok
+
+| No. | Nama | NIM |
+|---|---|---|
+| 1. | Ahmad Fauzan Syalwah | 241011057 |
+| 2. | Muh Alif Ripaldi | 241011059 |
+| 3. | Muhammad Aqsha Ridwan | 241011089 |
+| 4. | Rezki Haedil Safitrah | 241011102 |
 
 ---
 
-**Catatan:** Seluruh hasil dan interpretasi penelitian mengacu pada eksperimen yang dijalankan dalam notebook `clustering_wine_final.ipynb`.
+**Catatan:** Seluruh hasil dan pembahasan dalam README ini mengacu pada eksperimen tugas yang dijalankan menggunakan notebook `clustering_wine_fix.ipynb`.
